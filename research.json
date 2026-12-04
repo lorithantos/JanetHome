@@ -892,7 +892,7 @@
         "DataTemplate resolution walking the type hierarchy for implicit templates is asserted from reasoning, not tested here; verify before relying on a base-class template."
       ],
       "tags": ["wpf", "csharp", "ui", "architecture", "concurrency", "debugging"],
-      "links": ["pattern.change-coalescing", "script.set-crash-dump-capture", "note.retirementcore-extraction-survey"]
+      "links": ["pattern.change-coalescing", "script.set-crash-dump-capture", "note.retirementcore-extraction-survey", "note.wpf-accessibility"]
     },
 
     {
@@ -2292,6 +2292,20 @@
       ],
       "tags": ["rules", "style", "quality"],
       "links": ["note.csharp-house-rules", "note.powershell-house-rules"]
+    },
+
+    {
+      "id": "note.wpf-accessibility",
+      "kind": "note",
+      "path": "notes\\wpf-accessibility.md",
+      "summary": "WPF's UI Automation defaults and how to fix them. A window or list item with no name is called by ToString(): fix items with an ItemContainerStyle that sets AutomationProperties.Name, and windows with Name bound to Title. A TextBox, or a button with non-string content, has no name. ItemsControls and ScrollViewers are empty Tab stops until Focusable=False. Leading glyphs get spelled out. LiveSetting alone announces nothing: raise LiveRegionChanged yourself, after layout. ToolTips already become help text. Test by walking the automation-peer tree against whole-tree rules, and test live regions with a real UIA client (AutomationElement.FromHandle plus AddAutomationEventHandler), since RaiseAutomationEvent is a no-op without a listener.",
+      "caveats": [
+        "Verified 2026-11-30 against CardImport's own windows by dumping peers and listening with a UIA client, not by running Narrator or NVDA. The tree is what readers consume, but how a given reader verbalises a glyph or a live region varies with its settings.",
+        "High contrast is a separate gap this note doesn't cover: fixed theme brushes ignore Windows high-contrast themes. CardImport has a thread item for it.",
+        "Implicit styles don't reach a Window subclass or a ContentPresenter inside a template, so these names are set per window and per list, not once in a theme."
+      ],
+      "tags": ["wpf", "accessibility", "ui", "testing", "csharp"],
+      "links": ["note.wpf-app-architecture"]
     }
   ]
 }
